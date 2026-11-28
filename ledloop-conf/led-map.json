@@ -11,7 +11,7 @@
       ]
     },
     {
-      "name" : "middle up",
+      "name" : "top half",
       "ledLinesList": [
         {
           "pixel": "PIXELS",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "name" : "middle down",
+      "name" : "bottom half",
       "ledLinesList": [
         {
           "pixel": "PIXELS",
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "name" : "top",
+      "name" : "top 10",
       "ledLinesList": [
         {
           "pixel": "PIXELS",

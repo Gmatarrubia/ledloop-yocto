@@ -21,7 +21,7 @@
       ]
     },
     {
-      "name": "middle down",
+      "name": "bottom half",
       "modes": [
         "fill",
 	      "fill_in_out",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "middle up",
+      "name": "top half",
       "modes": [
         "fill",
 	      "fill_in_out",
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "top",
+      "name": "top 10",
       "modes": [
           "fill",
           "pang",

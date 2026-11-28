@@ -30,3 +30,4 @@ rpi3/
 rpizw/
 .vscode/settings.json
 ledloop-conf/*
+.kas_shell_history

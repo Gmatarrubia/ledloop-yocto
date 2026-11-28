@@ -1,0 +1,13 @@
+[Unit]
+Description=Wi-Fi Captive Portal Provisioning Service
+After=wpa_supplicant@nl80211-wlan0.service
+Wants=wpa_supplicant@nl80211-wlan0.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/wifi-portal-start.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
