@@ -2,7 +2,6 @@ sources
 .repo
 repoTool
 manifest
-raspberrypi*
 dl
 sstate
 bb.environment
@@ -28,5 +27,7 @@ build/
 qemu/
 rpi3/
 rpizw/
+rpiz2w/
 .vscode/settings.json
 ledloop-conf/*
+.kas_shell_history

@@ -4,7 +4,7 @@ This a DIY and open-software project alternative to the commercial Nanoleaf. You
 Create your own figures, your own scripts, your own modes, now it is easier than ever. Everything is controlled by an embedded web app hosted in the Raspberry Pi itself.
 
 The LED strips configuration is fully customizable to your needs as well as the operating system configuration. For example, it is quite easy to customize your Wi-Fi settings or the hostname.
-The OS is robust and secure becuase it is based in yocto with a huge community with take care about the support and also, it has been design with security in mind, in contrast with anothers 
+The OS is robust and secure becuase it is based in yocto with a huge community with take care about the support and also, it has been design with security in mind, in contrast with anothers
 general-purposed embedded OS.
 
 <div align="center">
@@ -24,7 +24,7 @@ git update-index --assume-unchange meta-ledloop/recipes-connectivity/wpa-supplic
 
 cd ledloop-yocto
 ./init-docker-env.sh
-./build.sh -m rpizw -wi
+./build.sh -m rpizw
 # use ./build.sh --help for more information
 # wait a long time for getting the image generated
 ```

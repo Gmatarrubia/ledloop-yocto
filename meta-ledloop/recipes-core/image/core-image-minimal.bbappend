@@ -10,3 +10,9 @@ EXTRA_USERS_PARAMS = " \
 	--groups users \
 	--user-group ${LEDLOOP_USER_NAME};\
 "
+
+mask_wpa_supplicant_wlan0() {
+    rm -f ${IMAGE_ROOTFS}/lib/systemd/system/wpa_supplicant-nl80211@.service
+}
+
+ROOTFS_POSTPROCESS_COMMAND:raspberrypi0-2w-64 += "rm_wpa_supplicant_nl80211-wlan0;"
