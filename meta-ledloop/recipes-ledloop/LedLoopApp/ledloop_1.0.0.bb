@@ -59,9 +59,6 @@ do_install() {
         rm -f "${D}${LEDLOOP_APP_PATH}"/figures-mode.json
         ln -s /settings/led-map.json "${D}${LEDLOOP_APP_PATH}"/led-map.json
         ln -s /settings/figures-mode.json "${D}${LEDLOOP_APP_PATH}"/figures-mode.json
-
-        install -d ${D}${sysconfdir}/systemd/system/multi-user.target.wants/
-        ln -s ${systemd_unitdir}/system/wpa_supplicant@.service ${D}${sysconfdir}/systemd/system/multi-user.target.wants/wpa_supplicant-nl80211@wlan0.service
     fi
 
     # Manage ownership

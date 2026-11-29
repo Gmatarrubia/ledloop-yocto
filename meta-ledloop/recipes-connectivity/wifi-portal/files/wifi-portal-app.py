@@ -7,7 +7,7 @@ from flask import Flask, request
 
 app = Flask(__name__)
 
-WPA_CONF_PATH = "/etc/wpa_supplicant/wpa_supplicant-nl80211-wlan0.conf
+WPA_CONF_PATH = "/etc/wpa_supplicant/wpa_supplicant-@WIFI_DEVICE@.conf"
 
 HTML = """
 <!doctype html>
@@ -41,7 +41,7 @@ def build_wpa_network_block(ssid: str, psk: str) -> str:
 
 def write_wpa_config(ssid: str, psk: str) -> None:
     os.makedirs(os.path.dirname(WPA_CONF_PATH), exist_ok=True)
-    header = "ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev\nupdate_config=1\n\n"
+    header = "ctrl_interface=DIR=/var/run/wpa_supplicant\n\n"
     if os.path.exists(WPA_CONF_PATH):
         with open(WPA_CONF_PATH, "r", encoding="utf-8") as f:
             content = f.read()
@@ -63,14 +63,11 @@ def write_wpa_config(ssid: str, psk: str) -> None:
 def apply_wifi_wpa_supplicant(ssid: str, psk: str) -> None:
     time.sleep(2)
     write_wpa_config(ssid, psk)
-    subprocess.run(["/usr/bin/systemctl", "stop", "hostapd", "dnsmasq"], check=False)
-    subprocess.run(["/usr/sbin/ip", "addr", "flush", "dev", "wlan0"], check=False)
-    subprocess.run(["/usr/sbin/ip", "link", "set", "wlan0", "up"], check=False)
-    res = subprocess.run(["/usr/bin/systemctl", "restart", "wpa_supplicant@nl80211-wlan0"], check=False)
-
-    if res.returncode != 0:
-        subprocess.run(["/usr/bin/systemctl", "restart", "wpa_supplicant"], check=False)
-    subprocess.run(["/usr/sbin/wpa_cli", "-i", "wlan0", "reconfigure"], check=False)
+    subprocess.run(["/bin/systemctl", "stop", "hostapd", "dnsmasq"], check=True)
+    subprocess.run(["/sbin/ip", "addr", "flush", "dev", "wlan0"], check=True)
+    subprocess.run(["/sbin/ip", "link", "set", "wlan0", "up"], check=True)
+    subprocess.run(["/bin/systemctl", "restart", "wpa_supplicant@@WIFI_DEVICE@"], check=True)
+    subprocess.run(["/bin/systemctl", "--no-block", "stop", "wifi-portal.service"], check=True)
 
 @app.get("/")
 def index():
