@@ -1,7 +1,7 @@
 [Unit]
 Description=Wi-Fi Captive Portal Provisioning Service
-After=wpa_supplicant@nl80211-wlan0.service
-Wants=wpa_supplicant@nl80211-wlan0.service
+After=wpa_supplicant.service
+Wants=wpa_supplicant.service
 
 [Service]
 Type=simple

@@ -70,6 +70,7 @@ local_conf_header:
 
   save_space_configs: |
     INHERIT += "rm_work"
+    BB_RM_WORK_EXCLUDE += "core-image-minimal"
 
   full_disk_protection: |
     BB_DISKMON_DIRS = "\
