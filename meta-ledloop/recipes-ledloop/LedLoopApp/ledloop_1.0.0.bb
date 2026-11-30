@@ -14,7 +14,7 @@ SRC_URI:append:debug = "\
     file://example_3.py \
 "
 
-SRCREV = "075d9cd38354c8fb9bb5c6c0be1e40ff53370460"
+SRCREV = "3395006a9a5a101186e83dbc056d81df1b0ffa32"
 S = "${WORKDIR}/git"
 
 require conf/include/ledloop-user-common.inc

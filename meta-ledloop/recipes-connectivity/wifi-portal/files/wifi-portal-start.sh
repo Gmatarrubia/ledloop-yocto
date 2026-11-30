@@ -19,10 +19,13 @@ echo "No connected wifi. Starting provisioning cutive portal�"
 
 /usr/bin/nmcli device set wlan0 managed no
 
-/sbin/ip link set wlan0 down || true
-/sbin/ip addr flush dev wlan0 || true
+/sbin/ip link set wlan0 down
+/sbin/ip addr flush dev wlan0
+sleep 2
+
 /sbin/ip addr add 192.168.4.1/24 dev wlan0
 /sbin/ip link set wlan0 up
+sleep 4
 
 /bin/systemctl start dnsmasq hostapd
 sleep 4
